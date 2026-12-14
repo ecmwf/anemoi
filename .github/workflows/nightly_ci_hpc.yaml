@@ -49,6 +49,8 @@ jobs:
       troika_user: citester
       ecflow_host: ${{ secrets.HPC_SYSTEM_TEST_HOST }}
       ecflow_port: ${{ secrets.HPC_SYSTEM_TEST_PORT }}
+      eccr_pull_atos_citester_name: ${{ secrets.ECCR_PULL_ATOS_CITESTER_NAME }}
+      eccr_pull_atos_citester_token: ${{ secrets.ECCR_PULL_ATOS_CITESTER_TOKEN }}
 
   notify-failure:
     if: failure()

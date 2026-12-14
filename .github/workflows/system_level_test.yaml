@@ -21,6 +21,10 @@ on:
         required: true
       ecflow_port:
         required: true
+      eccr_pull_atos_citester_name:
+        required: true
+      eccr_pull_atos_citester_token:
+        required: true
 
 env:
   # Directory on the HPC where the suite summary report is written
@@ -32,8 +36,8 @@ jobs:
     container:
       image: eccr.ecmwf.int/private-ci-images-atos-citester/ubuntu24.04-hpc-runner-legacy:latest
       credentials:
-        username: ${{ secrets.ECCR_PULL_ATOS_CITESTER_NAME }}
-        password: ${{ secrets.ECCR_PULL_ATOS_CITESTER_TOKEN }}
+        username: ${{ secrets.eccr_pull_atos_citester_name }}
+        password: ${{ secrets.eccr_pull_atos_citester_token }}
     name: Deploy
     steps:
       - uses: actions/checkout@v4
@@ -56,8 +60,8 @@ jobs:
     container:
       image: eccr.ecmwf.int/private-ci-images-atos-citester/ubuntu24.04-hpc-runner-legacy:latest
       credentials:
-        username: ${{ secrets.ECCR_PULL_ATOS_CITESTER_NAME }}
-        password: ${{ secrets.ECCR_PULL_ATOS_CITESTER_TOKEN }}
+        username: ${{ secrets.eccr_pull_atos_citester_name }}
+        password: ${{ secrets.eccr_pull_atos_citester_token }}
     name: Run
     needs: deploy
     steps:
@@ -89,8 +93,8 @@ jobs:
     container:
       image: eccr.ecmwf.int/private-ci-images-atos-citester/ubuntu24.04-hpc-runner-legacy:latest
       credentials:
-        username: ${{ secrets.ECCR_PULL_ATOS_CITESTER_NAME }}
-        password: ${{ secrets.ECCR_PULL_ATOS_CITESTER_TOKEN }}
+        username: ${{ secrets.eccr_pull_atos_citester_name }}
+        password: ${{ secrets.eccr_pull_atos_citester_token }}
     name: Monitor
     needs: run
     steps:
@@ -113,8 +117,8 @@ jobs:
     container:
       image: eccr.ecmwf.int/private-ci-images-atos-citester/ubuntu24.04-hpc-runner-legacy:latest
       credentials:
-        username: ${{ secrets.ECCR_PULL_ATOS_CITESTER_NAME }}
-        password: ${{ secrets.ECCR_PULL_ATOS_CITESTER_TOKEN }}
+        username: ${{ secrets.eccr_pull_atos_citester_name }}
+        password: ${{ secrets.eccr_pull_atos_citester_token }}
     name: Print
     needs:
       - deploy
@@ -146,8 +150,8 @@ jobs:
     container:
       image: eccr.ecmwf.int/private-ci-images-atos-citester/ubuntu24.04-hpc-runner-legacy:latest
       credentials:
-        username: ${{ secrets.ECCR_PULL_ATOS_CITESTER_NAME }}
-        password: ${{ secrets.ECCR_PULL_ATOS_CITESTER_TOKEN }}
+        username: ${{ secrets.eccr_pull_atos_citester_name }}
+        password: ${{ secrets.eccr_pull_atos_citester_token }}
     name: Summary
     needs: print
     if: always() && needs.print.result == 'success'
@@ -160,8 +164,8 @@ jobs:
     container:
       image: eccr.ecmwf.int/private-ci-images-atos-citester/ubuntu24.04-hpc-runner-legacy:latest
       credentials:
-        username: ${{ secrets.ECCR_PULL_ATOS_CITESTER_NAME }}
-        password: ${{ secrets.ECCR_PULL_ATOS_CITESTER_TOKEN }}
+        username: ${{ secrets.eccr_pull_atos_citester_name }}
+        password: ${{ secrets.eccr_pull_atos_citester_token }}
     name: Clean
     needs:
       - monitor
