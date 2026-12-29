@@ -13,8 +13,6 @@ on:
         required: true
         type: string
     secrets:
-      gh_token:
-        required: true
       troika_user:
         required: true
       ecflow_host:
@@ -41,7 +39,7 @@ jobs:
             #SBATCH --qos=nf
           site: hpc-batch
           troika_user: ${{ secrets.troika_user }}
-          github_token: ${{ secrets.gh_token }}
+          github_token: ${{ github.token }}
           ecflow_host: ${{ secrets.ecflow_host }}
           ecflow_port: ${{ secrets.ecflow_port }}
           suite_name: ${{ inputs.suite_name }}
