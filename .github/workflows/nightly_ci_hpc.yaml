@@ -45,7 +45,6 @@ jobs:
       suite_name: "nightly"
       build_options: ""
     secrets:
-      gh_token: ${{ secrets.GH_REPO_READ_TOKEN }}
       troika_user: ${{ secrets.HPC_SYSTEM_TEST_USER }}
       ecflow_host: ${{ secrets.HPC_SYSTEM_TEST_HOST }}
       ecflow_port: ${{ secrets.HPC_SYSTEM_TEST_PORT }}
